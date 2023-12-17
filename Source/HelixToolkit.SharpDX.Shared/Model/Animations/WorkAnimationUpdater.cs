@@ -248,6 +248,12 @@ namespace HelixToolkit.UWP
                 UpdateBoneSkinMesh();
             }
 
+            public void UpdateOneStep_ForeArm(int select_bon, int select_fram, Vector3 axis, float Degrees)
+            {
+                UpdateNodesOneStep_ForeArm(select_bon, select_fram, axis, Degrees);
+                UpdateBoneSkinMesh();
+            }
+
             public void WorkRRRRR(int select_bon, Vector3 axis, float Degrees)
             {
                 var n = NodeCollection[select_bon];
@@ -302,6 +308,30 @@ namespace HelixToolkit.UWP
                             Matrix.RotationQuaternion(temp[keystr]) *
                             Matrix.Translation(frames[0].Translation);
                 
+
+                n.Node.ModelMatrix = transform;
+
+                changed = true;
+            }
+
+            private void UpdateNodesOneStep_ForeArm(int select_bon, int select_fram, Vector3 axis, float Degrees)
+            {
+                var n = NodeCollection[select_bon];
+                //var count = n.KeyFrames.Count; // Make sure to use this count
+                var frames = n.KeyFrames.Items;               
+
+                ref var currFrame = ref frames[select_bon];
+
+                //var axis = new Vector3(0, 0, 1); // 旋转轴
+                float angle = Degrees; // 旋转角度（度）
+                Quaternion quaternion = CreateFromAxisAngle(axis, angle);
+
+                var temp_R = Quaternion.Multiply(currFrame.Rotation, quaternion);
+
+                var transform = Matrix.Scaling(frames[0].Scale) *
+                            Matrix.RotationQuaternion(temp_R) *
+                            Matrix.Translation(frames[0].Translation);
+
 
                 n.Node.ModelMatrix = transform;
 
