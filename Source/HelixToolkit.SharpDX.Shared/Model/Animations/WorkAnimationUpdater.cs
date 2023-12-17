@@ -256,7 +256,7 @@ namespace HelixToolkit.UWP
                 //var count = n.KeyFrames.Count; // Make sure to use this count
                 var frames = n.KeyFrames.Items;
 
-                ref var currFrame = ref frames[select_bon];
+                ref var currFrame = ref frames[0];
                 
                 Quaternion quaternion_1 = CreateFromAxisAngle(axis_1, Degrees_1);
                 Quaternion quaternion_2 = CreateFromAxisAngle(axis_2, Degrees_2);
