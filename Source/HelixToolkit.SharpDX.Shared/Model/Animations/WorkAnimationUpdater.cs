@@ -210,6 +210,20 @@ namespace HelixToolkit.UWP
                 changed = true;
             }
 
+            private void UpdateNodes()
+            {
+                for (var i = 0; i < NodeCollection.Count; ++i)
+                {
+                    var n = NodeCollection[i];
+                    var frames = n.KeyFrames.Items;                   
+                    ref var currFrame = ref frames[0];
+                    n.Node.ModelMatrix = Matrix.Scaling(currFrame.Scale) * 
+                        Matrix.RotationQuaternion(currFrame.Rotation) * 
+                        Matrix.Translation(currFrame.Translation);
+                }
+                changed = true;
+            }
+
             public void Reset()
             {
                 SetToStart();
@@ -219,6 +233,12 @@ namespace HelixToolkit.UWP
             {
                 previousTimeElapsed = float.MinValue;
                 UpdateNodes(0);
+                UpdateBoneSkinMesh();
+            }
+
+            public void StepInit()
+            {
+                UpdateNodes();
                 UpdateBoneSkinMesh();
             }
 
