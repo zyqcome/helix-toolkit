@@ -248,9 +248,31 @@ namespace HelixToolkit.UWP
                 UpdateBoneSkinMesh();
             }
 
-            public void UpdateOneStep_ForeArm(int select_bon, int select_fram, Vector3 axis, float Degrees)
+            public void UpdateOneStep_ForeArm(int select_bon, Vector3 axis_1, float Degrees_1, Vector3 axis_2, float Degrees_2)
             {
-                UpdateNodesOneStep_ForeArm(select_bon, select_fram, axis, Degrees);
+                //UpdateNodesOneStep_ForeArm(select_bon, select_fram, axis, Degrees);
+                var n = NodeCollection[select_bon];
+                
+                //var count = n.KeyFrames.Count; // Make sure to use this count
+                var frames = n.KeyFrames.Items;
+
+                ref var currFrame = ref frames[select_bon];
+                
+                Quaternion quaternion_1 = CreateFromAxisAngle(axis_1, Degrees_1);
+                Quaternion quaternion_2 = CreateFromAxisAngle(axis_2, Degrees_2);
+
+                var temp_R = Quaternion.Multiply(currFrame.Rotation, quaternion_1);
+                temp_R = Quaternion.Multiply(temp_R, quaternion_2);
+
+                var transform = Matrix.Scaling(frames[0].Scale) *
+                            Matrix.RotationQuaternion(temp_R) *
+                            Matrix.Translation(frames[0].Translation);
+
+
+                n.Node.ModelMatrix = transform;
+
+                changed = true;
+
                 UpdateBoneSkinMesh();
             }
 
