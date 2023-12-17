@@ -248,6 +248,27 @@ namespace HelixToolkit.UWP
                 UpdateBoneSkinMesh();
             }
 
+            public void WorkRRRRR(int select_bon, Vector3 axis, float Degrees)
+            {
+                var n = NodeCollection[select_bon];
+                
+                //var axis = new Vector3(0, 0, 1); // 旋转轴
+                float angle = Degrees; // 旋转角度（度）
+                Quaternion quaternion = CreateFromAxisAngle(axis, angle);
+                
+
+                //var transform = Matrix.Scaling(frames[0].Scale) *
+                //            Matrix.RotationQuaternion(temp[keystr]) *
+                //            Matrix.Translation(frames[0].Translation);
+
+
+                n.Node.ModelMatrix = n.Node.ModelMatrix * Matrix.RotationQuaternion(quaternion);
+
+                changed = true;
+
+                UpdateBoneSkinMesh();
+            }
+
             Dictionary<string, Quaternion> temp= new Dictionary<string, Quaternion>();
 
             public void IntSelectFram(int select_bon, int select_fram)
@@ -286,6 +307,8 @@ namespace HelixToolkit.UWP
 
                 changed = true;
             }
+
+
 
             public void UpdateNodesOneStep_by_r(int select_bon, Vector3 axis, float Degrees)
             {
