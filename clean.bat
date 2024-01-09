@@ -1,0 +1,1 @@
+msbuild Source/HelixToolkit.AppVeyor.sln  /t:Clean

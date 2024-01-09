@@ -14,5 +14,6 @@ using System.Reflection;
 [assembly: AssemblyCulture("")]
 
 // The version numbers are patched by GitVersion, see the `before_build` step in appveyor.yml
-[assembly: AssemblyVersion("0.0.0.1")]
-[assembly: AssemblyFileVersion("0.0.0.1")]
+[assembly: AssemblyVersion("3.0.6.0")]
+[assembly: AssemblyFileVersion("3.0.6.0")]
+[assembly: AssemblyInformationalVersion("3.0.6+Branch.self.Sha.ee9af89f75899be7e45a50b757b83994ba67f734")]
